@@ -1,86 +1,99 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0E2A47">
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Sense Bridge — Animacja</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="stage" role="application" aria-label="Sense Bridge animation">
-    <div class="bg" aria-hidden="true">
-      <span class="blob b1"></span>
-      <span class="blob b2"></span>
-      <span class="blob b3"></span>
+
+<div class="stage">
+
+  <!-- HEADER -->
+  <header class="topBar">
+    <div class="brand">
+      <img src="logo2.png" alt="Sense Bridge" class="logo">
+      <div class="brandText">
+        <strong>Sense Bridge</strong>
+        <span id="subtitle">Zrozum pismo, zanim zdecydujesz.</span>
+      </div>
     </div>
 
-    <header class="top">
-      <div class="brand">
-        <img class="logo" src="logo2.png" alt="Sense Bridge">
-        <div class="brandText">
-          <div class="brandName">Sense Bridge</div>
-          <div class="brandTag" id="tagline">Zrozum pismo, zanim zdecydujesz.</div>
-        </div>
+    <div class="topControls">
+      <div class="langButtons">
+        <button class="langBtn active" data-lang="pl">PL</button>
+        <button class="langBtn" data-lang="de">DE</button>
+        <button class="langBtn" data-lang="nl">NL</button>
+        <button class="langBtn" data-lang="en">EN</button>
       </div>
 
-      <div class="actions">
-        <div class="lang">
-          <button class="langBtn isActive" data-lang="pl" type="button">PL</button>
-          <button class="langBtn" data-lang="de" type="button">DE</button>
-          <button class="langBtn" data-lang="nl" type="button">NL</button>
-          <button class="langBtn" data-lang="en" type="button">EN</button>
-        </div>
+      <button id="btnAudio" class="iconBtn" aria-label="Włącz lektora">
+        <span id="audIcon">🔊</span>
+      </button>
 
-        <button id="btnAudio" class="iconBtn" type="button" aria-label="Włącz lektora" title="Włącz lektora">
-          <span id="audIcon">🔊</span>
-        </button>
-        <a class="btn btnMain" id="btnOpen" href="https://majestic-empanada-18482c.netlify.app/app" target="_blank" rel="noopener">Otwórz aplikację</a>
-      </div>
-    </header>
-  <div id="ttsHint" class="ttsHint" aria-live="polite"></div>
+      <!-- CTA #1 (góra) -->
+      <a class="btn btnMain"
+         id="btnOpen"
+         href="https://majestic-empanada-18482c.netlify.app/app"
+         target="_blank" rel="noopener">
+        Otwórz aplikację
+      </a>
+    </div>
+  </header>
 
-
-    <main class="frame">
-      <div class="progress" aria-hidden="true"><div class="bar" id="bar"></div></div>
-
-      <section class="card glass" id="card">
-        <div class="kicker" id="kicker">W 40 sekund</div>
-        <h1 class="h1" id="h1">Zrozum pismo urzędowe w obcym języku.</h1>
-        <p class="p" id="p">Sense Bridge pokazuje sens, ryzyka i neutralne szkice odpowiedzi — bez porad i bez presji.</p>
-
-        <div class="steps" id="steps">
-          <div class="step"><div class="n">1</div><div class="t" id="s1">Wklejasz treść pisma</div></div>
-          <div class="step"><div class="n">2</div><div class="t" id="s2">Wybierasz swój język</div></div>
-          <div class="step"><div class="n">3</div><div class="t" id="s3">Dostajesz jasny wynik</div></div>
-        </div>
-
-        <div class="cta" id="cta">
-          <div class="pill" id="pill1">Bez porad</div>
-          <div class="pill" id="pill2">Bez presji</div>
-          <div class="pill" id="pill3">Ty decydujesz</div>
-        </div>
-
-        <div class="caption" id="caption">Dotknij 🔊 aby włączyć lektora.</div>
-      </section>
-
-      <section class="sub glass" id="sub">
-        <div class="subRow">
-          <div class="chip" id="chipA">Urzędy • banki • ubezpieczenia</div>
-          <div class="chip" id="chipB">PL • DE • NL • EN</div>
-        </div>
-        <div class="subRow2" id="sub2">Wejdź do aplikacji i przetestuj na swoim piśmie.</div>
-      </section>
-    </main>
-
-    <footer class="foot">
-      <div class="fine" id="fine">Sense Bridge pomaga zrozumieć komunikat i ryzyka językowe. Nie jest poradą prawną.</div>
-    </footer>
+  <!-- PROGRESS -->
+  <div class="progress">
+    <div class="bar"></div>
   </div>
 
-  <script src="ad.js"></script>
+  <!-- CARD -->
+  <section class="card">
+    <h3 id="leadSmall">W 40 sekund</h3>
+    <h1 id="leadBig">Zrozum pismo urzędowe w obcym języku.</h1>
+
+    <p id="leadDesc">
+      Sense Bridge pokazuje sens, ryzyka i neutralne szkice odpowiedzi —
+      bez porad i bez presji.
+    </p>
+
+    <div class="steps">
+      <div class="step">1 <span>Wklejasz treść pisma</span></div>
+      <div class="step hot">2 <span>Wybierasz swój język</span></div>
+      <div class="step">3 <span>Dostajesz jasny wynik</span></div>
+    </div>
+
+    <div class="chips">
+      <span>Bez porad</span>
+      <span>Bez presji</span>
+      <span>Ty decydujesz</span>
+    </div>
+  </section>
+
+  <!-- CTA #2 (dół – celowy) -->
+  <a class="btn btnMain btnBottom"
+     id="btnOpen2"
+     href="https://majestic-empanada-18482c.netlify.app/app"
+     target="_blank" rel="noopener">
+    Otwórz aplikację
+  </a>
+
+  <!-- FOOT -->
+  <section class="foot">
+    <div class="tags">Urzędy • banki • ubezpieczenia</div>
+    <div class="langs">PL • DE • NL • EN</div>
+    <p class="fine">
+      Sense Bridge pomaga zrozumieć treść i ryzyka językowe.
+      Nie jest poradą prawną.
+    </p>
+  </section>
+
+</div>
+
+<div id="ttsHint" class="ttsHint" aria-live="polite"></div>
+
+<script src="ad.js"></script>
 </body>
 </html>

@@ -289,3 +289,24 @@ body { overflow: hidden; }
   .step{ padding: 10px 12px; }
   .pill{ padding: 8px 10px; }
 }
+/* === CTA FIX: zawsze widoczny przycisk "Otwórz aplikację" === */
+.topRight, .controls, .hud {
+  position: fixed !important;
+  top: calc(12px + env(safe-area-inset-top)) !important;
+  right: 12px !important;
+  z-index: 999 !important;
+}
+
+.cta, .ctaBtn, a.cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  max-width: 68vw !important;
+  white-space: nowrap !important;
+  z-index: 999 !important;
+}
+
+/* jeśli coś ucina elementy */
+.stage {
+  overflow: visible !important;
+}
